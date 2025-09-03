@@ -1128,16 +1128,16 @@ def video_generate(video_prompt,video_image,video_model,video_device,video_compu
                 logging.info(f'[video_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
                 
                 if res_json["result_status"] == 200:
-                    return f'{res_json["result_data"]["output_path"]}'
+                    return f'{res_json["result_data"]["output_path"]}',f'{res_json["result_data"]["output_path"]}'
                 else: 
-                    return f'{VIDEO_DEFAULT}'
+                    return f'{VIDEO_DEFAULT}',f'{VIDEO_DEFAULT}'
             else:
                 print('[video_generate] ERROR IMAGE SERVER DOWN!?')
                 logging.info('[video_generate] ERROR IMAGE SERVER DOWN!?')
-                return f'{VIDEO_DEFAULT}'
+                return f'{VIDEO_DEFAULT}',f'{VIDEO_DEFAULT}'
 
     except Exception as e:
-        return f'Error: {e}'
+        return f'Error: {e}',f'Error: {e}'
 
 
 
@@ -2324,7 +2324,7 @@ def create_app():
         video_generate_btn.click(
             video_generate,
             [video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
-            video_path
+            [video_path,video_output]
         )
 
         # aaaa
